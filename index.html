@@ -901,6 +901,35 @@ html[data-benoli-appearance="dark"] .benoli-action-card small,html[data-benoli-a
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
 
 </style>
+
+<style id="BENOLI_ANDROID_SAFE_AREA_FIX">
+/* Réserve les zones système Android/iOS lorsque le navigateur dessine l'interface sous les barres. */
+html { min-height: 100%; }
+body {
+  padding-top: max(env(safe-area-inset-top, 0px), 28px) !important;
+  padding-bottom: max(env(safe-area-inset-bottom, 0px), 32px) !important;
+}
+/* Les vues plein écran doivent respecter les mêmes marges de sécurité. */
+#fiche {
+  padding-top: max(env(safe-area-inset-top, 0px), 28px) !important;
+  padding-bottom: max(env(safe-area-inset-bottom, 0px), 32px) !important;
+}
+/* Les commandes flottantes restent au-dessus de la barre de navigation. */
+#aBtn {
+  bottom: max(calc(16px + env(safe-area-inset-bottom, 0px)), 44px) !important;
+}
+#assistant {
+  bottom: max(env(safe-area-inset-bottom, 0px), 24px) !important;
+  max-height: calc(100dvh - 52px);
+}
+#aForm {
+  padding-bottom: max(calc(12px + env(safe-area-inset-bottom, 0px)), 28px) !important;
+}
+@supports not (height: 100dvh) {
+  #assistant { max-height: calc(100vh - 52px); }
+}
+</style>
+
 </head>
 <body>
 
