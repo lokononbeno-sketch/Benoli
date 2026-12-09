@@ -1,0 +1,33 @@
+name: Vérifier le build AUREA avant publication
+
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - 'overrides/**'
+      - 'agon-agent_1-cb502f4b.zip'
+      - '.github/workflows/ci-aurea.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: aurea-check-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Récupérer le dépôt
+        uses: actions/checkout@v4
+      - name: Installer Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - name: Compiler et vérifier l'application AUREA
+        run: bash overrides/build-site.sh
+      - name: Vérifier le site généré
+        run: test -s _site/index.html
