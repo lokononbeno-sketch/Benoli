@@ -27,7 +27,7 @@ export default function UniversFeatures(){
   for(const x of [p,c,m,e,cl,a,pr])if(x.error)throw x.error;
   setPosts(p.data||[]);setCharacters(c.data||[]);setLocations(m.data||[]);setEditions(e.data||[]);setClaims(cl.data||[]);setIsAuthor(Boolean(a.data));if(pr.data)setChapter(Number(pr.data.chapter_number)||0);
   if(a.data){const {data}=await supabase.from('benoli_edition_claims').select('*').eq('status','pending').order('created_at');setPending(data||[])}else setPending([]);
-  if((p.data||[]).length){const {data}=await supabase.from('benoli_community_comments').select('*').in('post_id',p.data.map((x:Row)=>x.id)).order('created_at');setComments(data||[])}else setComments([]);
+  if((p.data||[]).length){const {data}=await supabase.from('benoli_community_comments').select('*').in('post_id',(p.data||[]).map((x:Row)=>x.id)).order('created_at');setComments(data||[])}else setComments([]);
   setStatus('Données Bénoli synchronisées.');
  }catch(e:any){setStatus('Synchronisation : '+(e.message||'connexion indisponible'))}finally{setBusy(false)}};
  useEffect(()=>{void load()},[romanId,userId]);
