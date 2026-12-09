@@ -39,6 +39,7 @@ s = s.replace('href="/favicon.svg"', 'href="./favicon.svg"')
 open('index.html', 'w', encoding='utf-8').write(s)
 PY
 bash "$ROOT/overrides/apply.sh"
+npx tsc -b --pretty false
 npx vite build --base=./
 
 cd "$ROOT"
