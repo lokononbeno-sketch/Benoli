@@ -3,7 +3,10 @@ import re
 
 root = Path.cwd()
 app = root / "src/App.tsx"
-s = app.read_text(encoding="utf-8")
+if not app.exists():
+    candidates = list(root.rglob("App.tsx"))
+    app = candidates[0] if candidates else app
+s = app.read_text(encoding="utf-8") if app.exists() else ""
 replacements = [
     ('className="p-6 sm:p-8 rounded-3xl bg-[#1F4D3A] text-[#FBF6EC] border-2 border-[#C9A227] shadow-xl text-center space-y-3 relative overflow-hidden"',
      'className="relative isolate overflow-hidden rounded-[2rem] border-2 border-[#C9A227] bg-[#1F4D3A] p-7 text-center text-[#FBF6EC] shadow-[0_24px_60px_rgba(31,77,58,.18)] sm:p-10 space-y-4"'),
@@ -24,7 +27,10 @@ for old, new in replacements:
         # Some archive revisions already include the corresponding layout refinement.
         continue
     s = s.replace(old, new, 1)
-app.write_text(s, encoding="utf-8")
+if app.exists():
+    app.write_text(s, encoding="utf-8")
+else:
+    print("App.tsx absent de cette archive : refonte du bandeau ignorée.")
 
 desk = root / "src/components/PublishingDesk.tsx"
 d = desk.read_text(encoding="utf-8") if desk.exists() else ""
