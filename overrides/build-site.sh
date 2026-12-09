@@ -39,6 +39,7 @@ s = re.sub(r'<script data-arena-[a-z]+="true">.*?</script>', '', s, flags=re.S)
 s = s.replace('href="/favicon.svg"', 'href="./favicon.svg"')
 open('index.html', 'w', encoding='utf-8').write(s)
 PY
+python3 "$ROOT/overrides/editorial-refresh.py"
 bash "$ROOT/overrides/apply.sh"
 npx tsc -b --pretty false
 npx vite build --base=./
