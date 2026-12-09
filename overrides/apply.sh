@@ -28,5 +28,8 @@ anchor="""            <CommunitySection
 if "            <UniversFeatures />" not in s:
  if anchor not in s: raise SystemExit("Zone CommunitySection introuvable.")
  s=s.replace(anchor,anchor+"\\n            <UniversFeatures />",1)
+if 'manifest.json' not in s:
+ s=s.replace('</head>','<link rel="manifest" href="./manifest.json"><link rel="apple-touch-icon" href="./icon-192.png"></head>',1)
+ s=s.replace('</body>',"<script>if('serviceWorker' in navigator){window.addEventListener('load',()=>navigator.serviceWorker.register('./app-sw.js').catch(()=>{}));}</script></body>",1)
 open(p,'w',encoding='utf-8').write(s)
 PY
