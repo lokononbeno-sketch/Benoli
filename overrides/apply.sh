@@ -21,7 +21,7 @@ imp="import UniversFeatures from './components/UniversFeatures';"
 if imp not in s:
  anchor="import { CommunitySection } from './components/CommunitySection';"
  if anchor not in s: raise SystemExit("Import CommunitySection introuvable.")
- s=s.replace(anchor,anchor+"\\n"+imp,1)
+ s=s.replace(anchor,anchor+"\n"+imp,1)
 anchor="""            <CommunitySection
               onRewardXP={handleRewardXP}
             />"""
