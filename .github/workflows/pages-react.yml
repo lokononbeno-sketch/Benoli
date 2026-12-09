@@ -5,6 +5,13 @@ on:
     branches: [main]
     paths:
       - 'agon-agent_1-cb502f4b.zip'
+      - 'overrides/**'
+      - '.github/workflows/pages-react.yml'
+  pull_request:
+    branches: [main]
+    paths:
+      - 'agon-agent_1-cb502f4b.zip'
+      - 'overrides/**'
       - '.github/workflows/pages-react.yml'
   workflow_dispatch:
 
@@ -94,6 +101,7 @@ jobs:
           path: _site
 
   deploy:
+    if: github.event_name != 'pull_request'
     needs: build
     runs-on: ubuntu-latest
     environment:

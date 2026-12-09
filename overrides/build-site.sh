@@ -1,4 +1,5 @@
 #!/usr/bin/env bash
+# Build web + vérification TypeScript partagé par les contrôles site et APK.
 # Lancé depuis la racine du dépôt : décompresse le zip, applique les corrections,
 # branche Supabase + installation (apply.sh), construit le site et l'assemble dans _site/
 set -e
@@ -39,6 +40,7 @@ s = s.replace('href="/favicon.svg"', 'href="./favicon.svg"')
 open('index.html', 'w', encoding='utf-8').write(s)
 PY
 bash "$ROOT/overrides/apply.sh"
+npx tsc -b --pretty false
 npx vite build --base=./
 
 cd "$ROOT"
