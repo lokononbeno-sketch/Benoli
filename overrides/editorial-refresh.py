@@ -16,7 +16,7 @@ replacements = [
 ]
 # Support both archive revisions: spacing may differ, or the catalogue may
 # already have been expanded in a later source snapshot.
-s, count = re.subn(r"ROMANS\\.slice\\(\\s*1\\s*,\\s*5\\s*\\)", "ROMANS", s)
+s, count = re.subn(r"ROMANS\.slice\(\s*1\s*,\s*5\s*\)", "ROMANS", s)
 if count == 0 and "ROMANS.map(" not in s:
     raise SystemExit("Impossible de localiser le rendu du catalogue ROMANS dans App.tsx.")
 for old, new in replacements:
