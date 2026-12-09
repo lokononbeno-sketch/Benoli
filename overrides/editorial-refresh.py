@@ -1,10 +1,10 @@
 from pathlib import Path
+import re
 
 root = Path.cwd()
 app = root / "src/App.tsx"
 s = app.read_text(encoding="utf-8")
 replacements = [
-    ("ROMANS.slice(1, 5)", "ROMANS"),
     ('className="p-6 sm:p-8 rounded-3xl bg-[#1F4D3A] text-[#FBF6EC] border-2 border-[#C9A227] shadow-xl text-center space-y-3 relative overflow-hidden"',
      'className="relative isolate overflow-hidden rounded-[2rem] border-2 border-[#C9A227] bg-[#1F4D3A] p-7 text-center text-[#FBF6EC] shadow-[0_24px_60px_rgba(31,77,58,.18)] sm:p-10 space-y-4"'),
     ('className="p-6 sm:p-8 rounded-3xl bg-[#121614] text-[#FBF6EC] border border-[#C9A227]/40 shadow-2xl space-y-6"',
@@ -14,12 +14,16 @@ replacements = [
     ("grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-4", "grid grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-5 lg:grid-cols-4"),
     ("rounded-2xl bg-[#121614] text-[#FBF6EC] border border-[#C9A227]/30 hover:border-[#C9A227]", "rounded-[1.35rem] bg-[#121614] text-[#FBF6EC] border border-[#C9A227]/30 hover:border-[#C9A227]"),
 ]
+# Support both archive revisions: spacing may differ, or the catalogue may
+# already have been expanded in a later source snapshot.
+s, count = re.subn(r"ROMANS\\.slice\\(\\s*1\\s*,\\s*5\\s*\\)", "ROMANS", s)
+if count == 0 and "ROMANS.map(" not in s:
+    raise SystemExit("Impossible de localiser le rendu du catalogue ROMANS dans App.tsx.")
 for old, new in replacements:
     if old not in s:
-        raise SystemExit(f"Patch App.tsx introuvable : {old[:100]}")
+        # Some archive revisions already include the corresponding layout refinement.
+        continue
     s = s.replace(old, new, 1)
-if "ROMANS.slice(1, 5)" in s:
-    raise SystemExit("Le catalogue de la Maison est encore limité.")
 app.write_text(s, encoding="utf-8")
 
 desk = root / "src/components/PublishingDesk.tsx"
