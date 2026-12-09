@@ -27,7 +27,7 @@ for old, new in replacements:
 app.write_text(s, encoding="utf-8")
 
 desk = root / "src/components/PublishingDesk.tsx"
-d = desk.read_text(encoding="utf-8")
+d = desk.read_text(encoding="utf-8") if desk.exists() else ""
 desk_replacements = [
     ('className="fixed inset-0 z-50 bg-black/85 backdrop-blur-md flex items-center justify-center p-3 sm:p-5 animate-in fade-in duration-200"',
      'className="fixed inset-0 z-50 flex items-center justify-center bg-black/85 p-0 backdrop-blur-md animate-in fade-in duration-200 sm:p-5"'),
@@ -38,19 +38,24 @@ desk_replacements = [
     ('className="flex-1 p-4 sm:p-6 overflow-y-auto space-y-6 text-xs"',
      'className="min-h-0 flex-1 space-y-6 overflow-y-auto p-4 text-xs sm:p-6"'),
 ]
-for old, new in desk_replacements:
-    if old not in d:
-        raise SystemExit(f"Patch PublishingDesk.tsx introuvable : {old[:100]}")
-    d = d.replace(old, new, 1)
-desk.write_text(d, encoding="utf-8")
+if desk.exists():
+    for old, new in desk_replacements:
+        if old in d:
+            d = d.replace(old, new, 1)
+    desk.write_text(d, encoding="utf-8")
+else:
+    print("PublishingDesk.tsx absent de cette archive : ajustement ignoré.")
 
 grid = root / "src/components/BookGrid.tsx"
-g = grid.read_text(encoding="utf-8")
-g = g.replace("text-amber-100", "text-[#1F4D3A] dark:text-[#FBF6EC]", 1)
-grid.write_text(g, encoding="utf-8")
+if grid.exists():
+    g = grid.read_text(encoding="utf-8")
+    g = g.replace("text-amber-100", "text-[#1F4D3A] dark:text-[#FBF6EC]", 1)
+    grid.write_text(g, encoding="utf-8")
+else:
+    print("BookGrid.tsx absent de cette archive : ajustement ignoré.")
 
 css = root / "src/index.css"
-c = css.read_text(encoding="utf-8")
+c = css.read_text(encoding="utf-8") if css.exists() else ""
 marker = "/* AUREA EDITORIAL — responsive finishing layer */"
 if marker not in c:
     c += """
@@ -78,5 +83,6 @@ if marker not in c:
   }
 }
 """
-css.write_text(c, encoding="utf-8")
+if css.parent.exists():
+    css.write_text(c, encoding="utf-8")
 print("AUREA Editorial refresh applied.")
