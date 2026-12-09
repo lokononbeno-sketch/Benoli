@@ -1,0 +1,55 @@
+name: Vérifier la compilation APK AUREA
+
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - 'overrides/**'
+      - 'agon-agent_1-cb502f4b.zip'
+      - '.github/workflows/ci-android-aurea.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  android:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Récupérer le dépôt
+        uses: actions/checkout@v4
+      - name: Installer Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Installer Java
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+      - name: Préparer Android SDK
+        run: |
+          SDKMANAGER="$(find "$ANDROID_HOME/cmdline-tools" -type f -name sdkmanager | head -n 1)"
+          yes | "$SDKMANAGER" --licenses >/dev/null || true
+          "$SDKMANAGER" --install "platform-tools" "platforms;android-35" "build-tools;35.0.0"
+      - name: Construire le site AUREA
+        run: bash overrides/build-site.sh
+      - name: Préparer l'application mobile
+        run: |
+          rm -rf www
+          cp -r _site www
+          npm install
+          npx cap add android
+          npx cap sync android
+      - name: Compiler l'APK de test
+        run: |
+          cd android
+          chmod +x gradlew
+          ./gradlew assembleDebug --no-daemon
+      - name: Joindre l'APK de test
+        uses: actions/upload-artifact@v4
+        with:
+          name: benoli-aurea-apk-test
+          path: android/app/build/outputs/apk/debug/app-debug.apk
+          if-no-files-found: error
+          retention-days: 14
