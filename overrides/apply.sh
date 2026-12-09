@@ -23,9 +23,9 @@ if imp not in s:
  anchor="import { CommunitySection } from './components/CommunitySection';"
  if anchor not in s: raise SystemExit("Import CommunitySection introuvable.")
  s=s.replace(anchor,anchor+"\n"+imp,1)
-match=re.search(r'<CommunitySection\b[\s\S]*?/>',s)
-if "            <UniversFeatures />" not in s:
- if not match: raise SystemExit("Composant CommunitySection introuvable.")
- s=s[:match.end()]+"\n            <UniversFeatures />"+s[match.end():]
+anchor='</main>'
+if 'activeSection === "community" && <UniversFeatures />' not in s:
+ if anchor not in s: raise SystemExit("Balise main introuvable dans App.tsx.")
+ s=s.replace(anchor,'{activeSection === "community" && <UniversFeatures />}\n      </main>',1)
 open(p,'w',encoding='utf-8').write(s)
 PY
