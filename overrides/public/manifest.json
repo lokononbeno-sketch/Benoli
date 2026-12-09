@@ -1,17 +1,1 @@
-{
-  "name": "Benoli Littéraire",
-  "short_name": "Benoli",
-  "description": "Les romans de Benoli, made in Bénin",
-  "start_url": "./index.html",
-  "scope": "./",
-  "display": "standalone",
-  "orientation": "portrait",
-  "lang": "fr",
-  "background_color": "#090e1a",
-  "theme_color": "#090e1a",
-  "icons": [
-    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
-    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
-    { "src": "maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
-  ]
-}
+{"name":"Bénoli Littéraire — Maison des univers","short_name":"Bénoli","start_url":"./","display":"standalone","background_color":"#FBF6EC","theme_color":"#1F4D3A","description":"Des histoires, des émotions, un univers.","icons":[{"src":"./icon-192.png","sizes":"192x192","type":"image/png"},{"src":"./icon-512.png","sizes":"512x512","type":"image/png"}]}
