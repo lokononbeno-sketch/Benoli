@@ -15,16 +15,17 @@ for item in icon-192:192 icon-512:512 maskable-512:512; do
  fi
 done
 python3 - <<'PY'
-import re\np='src/App.tsx'
+import re
+p='src/App.tsx'
 s=open(p,encoding='utf-8').read()
 imp="import UniversFeatures from './components/UniversFeatures';"
 if imp not in s:
  anchor="import { CommunitySection } from './components/CommunitySection';"
  if anchor not in s: raise SystemExit("Import CommunitySection introuvable.")
  s=s.replace(anchor,anchor+"\n"+imp,1)
-match=re.search(r'<CommunitySection\\b[\\s\\S]*?/>',s)
+match=re.search(r'<CommunitySection\b[\s\S]*?/>',s)
 if "            <UniversFeatures />" not in s:
  if not match: raise SystemExit("Composant CommunitySection introuvable.")
- s=s[:match.end()]+"\\n            <UniversFeatures />"+s[match.end():]
+ s=s[:match.end()]+"\n            <UniversFeatures />"+s[match.end():]
 open(p,'w',encoding='utf-8').write(s)
 PY
